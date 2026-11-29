@@ -714,12 +714,12 @@ return `
   <div class="utility-hero"><h1>📱 Travel Apps</h1><p>Quick shortcuts to the apps you’ll use most while travelling.</p></div>
   <div class="utility-wrap">
     <div class="travel-app-grid">
-      <a class="travel-app-card" href="https://www.grab.com/" target="_blank" rel="noopener"><div class="travel-app-icon">🚕</div><div class="travel-app-copy"><b>Grab</b><span>Rides, food and deliveries in Thailand & Vietnam.</span></div></a>
-      <a class="travel-app-card" href="https://www.xanhsm.com/" target="_blank" rel="noopener"><div class="travel-app-icon">🟢</div><div class="travel-app-copy"><b>Xanh SM</b><span>Electric car and bike rides in Vietnam.</span></div></a>
-      <a class="travel-app-card" href="https://www.klook.com/en-AU/" target="_blank" rel="noopener"><div class="travel-app-icon">🎟️</div><div class="travel-app-copy"><b>Klook</b><span>Bookings, attraction tickets, transfers and eSIMs.</span></div></a>
-      <a class="travel-app-card" href="https://wise.com/au/" target="_blank" rel="noopener"><div class="travel-app-icon">💳</div><div class="travel-app-copy"><b>Wise</b><span>Card, balances and currency management.</span></div></a>
+      <a class="travel-app-card" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.grabtaxi.passenger;S.browser_fallback_url=https%3A%2F%2Fwww.grab.com%2F;end"><div class="travel-app-icon">🚕</div><div class="travel-app-copy"><b>Grab</b><span>Open the installed Grab app. Falls back to Grab.com if needed.</span></div></a>
+      <a class="travel-app-card" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.gsm.customer;S.browser_fallback_url=https%3A%2F%2Fwww.xanhsm.com%2F;end"><div class="travel-app-icon">🟢</div><div class="travel-app-copy"><b>Xanh SM</b><span>Open the installed Xanh SM app. Falls back to Xanh SM online if needed.</span></div></a>
+      <a class="travel-app-card" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.klook;S.browser_fallback_url=https%3A%2F%2Fwww.klook.com%2Fen-AU%2F;end"><div class="travel-app-icon">🎟️</div><div class="travel-app-copy"><b>Klook</b><span>Open the installed Klook app. Falls back to Klook online if needed.</span></div></a>
+      <a class="travel-app-card" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.transferwise.android;S.browser_fallback_url=https%3A%2F%2Fwise.com%2Fau%2F;end"><div class="travel-app-icon">💳</div><div class="travel-app-copy"><b>Wise</b><span>Open the installed Wise app. Falls back to Wise online if needed.</span></div></a>
     </div>
-    <div class="utility-card" style="margin-top:12px"><h3>Safe shortcut setup</h3><p>These buttons only open the official app/service websites. Your login, card details and account information are not stored in this holiday site. On supported phones, the official link may hand off to the installed app.</p></div>
+    <div class="utility-card" style="margin-top:12px"><h3>Direct app shortcuts</h3><p>On Android, these buttons now try to launch the installed official app directly. If the app cannot be opened, the link falls back to the service’s official website. No passwords, account numbers, card details or login tokens are stored in this holiday site.</p></div>
   </div>
 </section>`;
 }
