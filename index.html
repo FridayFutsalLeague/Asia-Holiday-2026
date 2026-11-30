@@ -506,7 +506,7 @@ const restaurantPhotos={
 "La Cabra Bakery – Silom":"https://www.bkkmenu.com/files/2024/04/LaCabraBakery-7.jpg",
 "HOLIDAY PASTRY Flagship Store":"https://tongpaii.me/wp-content/uploads/2022/10/307126265_1274598649965089_9105684890005686897_n.jpeg",
 "Khao-Sō-i Soi Convent Silom":"https://img.wongnai.com/p/512x512/2023/09/20/24b9691121684213b1320b00008c3280.jpg",
-"Prachak Roasted Duck":"https://1.bp.blogspot.com/-nyT2c0qIqy4/YDiPS0QugrI/AAAAAAABD9U/TU8dc5Z1dG0Gr7cYUdpC_WBZrhz22koAgCPcBGAsYHg/w640-h480/IMG_3032.HEIC",
+"Prachak Roasted Duck":"https://s.yimg.com/ny/api/res/1.2/Ct9o7wW9.EztuFwgaV4xQQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyNDI7aD04Mjg7Y2Y9d2VicA--/https%3A/media.zenfs.com/en/mmail.com.my/ac2b887b575e4c823f39f4d83f3e0830",
 "Jok Prince Bangrak":"https://static.wixstatic.com/media/4b5db5_86ab369f21c648e38c28fe0b1129589f~mv2.jpg/v1/fill/w_720%2Ch_720%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/4b5db5_86ab369f21c648e38c28fe0b1129589f~mv2.jpg",
 "Somboon Seafood – Surawong":"https://prod-pics.guide.michelin.com/api/public/content/78d5f16ebaf94858bc80ab7a48e359fb.jpeg?format=webp&h=500&w=500",
 "Mango Tango – Siam Square":"https://ximg.retty.me/crop/s400x400/q80/das/-/retty/img_repo/2l/01/37335381.jpg",
@@ -543,7 +543,7 @@ const restaurantPhotos={
 "Bánh Mì Phượng":"https://www.asiakingtravel.com/cuploads/files/image-20250806090454-3.jpeg",
 "Cao Lầu Không Gian Xanh":"https://hotelroyalhoian.vn/wp-content/uploads/2025/05/dac-san-hoi-an-18-39.jpg",
 "Bale Well":"https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/44/53/41/caption.jpg?h=1100&s=1&w=1100",
-"Mót Hội An":"https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2025/7/24/ebae1e1dbe084eb2807e013363fa30b2",
+"Mót Hội An":"https://img.vietcetera.com/uploads/images/09-apr-2026/image11.png",
 "Hội An Night Market":"https://wanderon-images.gumlet.io/gallery/new/2025/07/02/1751458195376-streets-turn-into-a-glowing-fairytale.jpg",
 "Madam Khanh – The Bánh Mì Queen":"https://www.asiakingtravel.com/cuploads/files/image-20250806091119-4.jpeg",
 "White Rose Restaurant":"https://theordinarykatalog.com/wp-content/uploads/2025/06/2024-Apr-White-Rose-Restaurant-Gallery-04.jpg",
@@ -641,7 +641,12 @@ ${photoBlock(a[0],photos[id].attractions[i])}<div class="rank">${i+1}</div>
 </div></article>`;
 
 const restaurantThumbUrl=url=>url?'https://images.weserv.nl/?url='+encodeURIComponent(url)+'&w=160&h=160&fit=cover&output=jpg&q=82':'';
-const restaurantCard=(r,i,id)=>{const img=restaurantPhotos[r[0]]||'';const thumb=restaurantThumbUrl(img);return `<button class="restaurant" type="button" onclick="openRestaurant('${id}',${i})"><span class="restaurant-thumb">${img?`<img src="${img}" data-proxy="${thumb.replace(/"/g,'&quot;')}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.dataset.proxy}else{this.parentElement.innerHTML='🍜'}">`:'🍜'}</span><span class="restaurant-main"><span class="restaurant-name">${r[0]}</span></span><span class="restaurant-arrow">›</span></button>`;};
+const restaurantFallbackThumb=name=>{
+  const safe=String(name||'Food').replace(/[&<>"']/g,'').slice(0,18);
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="%23f2f5f8"/><stop offset="1" stop-color="%23dbe4ec"/></linearGradient></defs><rect width="160" height="160" rx="24" fill="url(%23g)"/><text x="80" y="70" text-anchor="middle" font-size="42">🍜</text><text x="80" y="108" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="%234b5563">'+safe+'</text></svg>';
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+};
+const restaurantCard=(r,i,id)=>{const img=restaurantPhotos[r[0]]||'';const thumb=restaurantThumbUrl(img);const fallback=restaurantFallbackThumb(r[0]);return `<button class="restaurant" type="button" onclick="openRestaurant('${id}',${i})"><span class="restaurant-thumb">${img?`<img src="${img}" data-proxy="${thumb.replace(/"/g,'&quot;')}" data-fallback="${fallback.replace(/"/g,'&quot;')}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.dataset.proxy}else{this.onerror=null;this.src=this.dataset.fallback}">`:`<img src="${fallback}" alt="" loading="lazy">`}</span><span class="restaurant-main"><span class="restaurant-name">${r[0]}</span></span><span class="restaurant-arrow">›</span></button>`;};
 
 const hoiAnRestaurantGroups={
 mustTry:[0,1,2,3,4,5,6,7],
