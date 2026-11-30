@@ -267,6 +267,7 @@ hoian:{f:"🇻🇳",t:"Hoi An",short:"Hoi An",theme:"theme-hoian",date:"7–10 D
 tasks:[
 ["Organise tailor items","Finalise fittings, alterations and collection timing early in the Hoi An stay."],
 ["Confirm transfer: Da Nang Airport → Hoi An hotel","Reconfirm pickup time, meeting point, driver details and vehicle size before arrival."],
+["Organise own Grab: Hotel Royal Hoi An → Thè HEM Da Nang","Book your own Grab on 10 Dec from Hotel Royal Hoi An to Thè HEM Hotel and Apartment in Da Nang. Allow a little extra time for luggage and travelling with the kids."],
 ["Change money","Top up VND if needed; keep smaller notes handy for markets, cafés and small purchases."]
 ],
 attractions:[
@@ -372,6 +373,8 @@ restaurants:[
 ["Pizza 4P’s Bến Thành","8 Thủ Khoa Huân, Bến Thành, Hồ Chí Minh, Vietnam","Burrata pizza, four-cheese pizza with honey and crab tomato cream pasta","150,000–300,000 VND per person","Good Recommendation · Very popular online and family-friendly. Book if possible, especially at dinner."],
 ["Bếp Mẹ Ỉn","136/9 Lê Thánh Tôn, Bến Thành, Hồ Chí Minh, Vietnam","Bánh xèo, coconut fried rice, bún chả and Vietnamese sharing dishes","₫ · affordable","Good Recommendation · Michelin-listed. Good for sharing; open around 10:30 AM–10:30 PM."],
 ["Bánh Huế Thuận An","39–41 Hoàng Sa, Hồ Chí Minh, Vietnam","Bánh ram ít, bánh bèo, bánh nậm and bánh bột lọc","Around 30,000–66,000 VND","Good Recommendation · Bánh ram ít has been a viral 2026 snack. Walk in; check current hours before travelling."],
+["Bún Bò Viên Cô Hoa – Vườn Chuối","116/1 Vườn Chuối, Bàn Cờ, Hồ Chí Minh, Vietnam","Bún bò viên with clear beef broth, handmade beef meatballs, sliced beef and chả lụa","Around 30,000–50,000 VND","Good Recommendation · Long-running local favourite near Chợ Vườn Chuối. Open about 10:30 AM–9:30 PM; phone 0908 268 116. Casual, inexpensive and good for a quick local meal."],
+["BBQ Saigon Night – Làng Nướng Nhỏ Bà Sáu","135 Bùi Viện, District 1, Hồ Chí Minh, Vietnam","Vietnamese BBQ skewers, grilled pork/beef/chicken, seafood, hot pot and snails","Around 10,000–120,000 VND per item","Good Recommendation · Lively District 1/Bùi Viện BBQ spot. Typically opens around 5 PM and trades very late, around 5 AM. Best for an evening meal; casual and energetic rather than quiet."],
 
 ["SOKO Cake Bake & Brunch – Nguyễn Trung Trực","27A Nguyễn Trung Trực, District 1, Hồ Chí Minh, Vietnam","Croissants, brunch dishes, matcha and café desserts","100,000–300,000 VND per person","If You Have Time · Trendy Instagram/TikTok-style café. Good café or brunch stop."],
 ["Maison Marou Flagship Saigon","169 Calmette, Quận 1, Hồ Chí Minh, Vietnam","Vietnamese bean-to-bar chocolate, pastries, chocolate tart and hot chocolate","100,000–250,000 VND","If You Have Time · Great dessert stop. Dine-in, takeaway and chocolate tasting available."]
@@ -470,6 +473,8 @@ bkk2:{hotel:"https://admin.hire4event.com/assets/venueimage/pullman-bangkok-hote
 };
 
 const restaurantPhotos={
+"BBQ Saigon Night – Làng Nướng Nhỏ Bà Sáu":"https://thumb.tidesquare.com/tour/public/product/PRV3006455682/PRD3010995817/origin/8-145.jpg?type=wide",
+"Bún Bò Viên Cô Hoa – Vườn Chuối":"https://down-vn.img.susercontent.com/vn-11134259-7r98o-lwc9c626rhzve1%40resize_ss640x400",
 "Sheeva Cafe Pattaya":"https://img.wongnai.com/p/1920x0/2020/01/01/caa65e913785485b95da3cba15e2d9c7.jpg",
 "Pastry Addiction":"https://www.painaimana.com/images/article/01-meramare/pastry-addiction-pattaya-afternoon-tea%20%2834%29.JPG",
 "Sunny Beach House Pattaya":"https://ik.imagekit.io/tvlk/dam/i/01kfg3whg1ejzf5pf87m7thb7b.jpeg?tr=q-70%2Cc-at_max%2Cw-1000%2Ch-600",
@@ -646,13 +651,13 @@ function hoiAnRestaurants(x,id){
 }
 const hcmRestaurantGroups={
 mustTry:[0,1,2,3,4,5,6,7,8],
-good:[9,10,11,12,13,14,15,16,17,18,19,20],
-time:[21,22]
+good:[9,10,11,12,13,14,15,16,17,18,19,20,21,22],
+time:[23,24]
 };
 function hcmRestaurants(x,id){
   return '<div class="restaurant-group"><div class="restaurant-group-title"><b>⭐ Must Try</b><span>9 places</span></div>'+
     restaurantListFromIndexes(x,id,hcmRestaurantGroups.mustTry)+'</div>'+
-    '<details class="restaurant-accordion"><summary><span>👍 Good Recommendations</span><span class="acc-meta">12 places</span><span class="acc-arrow">›</span></summary><div class="restaurant-accordion-body">'+
+    '<details class="restaurant-accordion"><summary><span>👍 Good Recommendations</span><span class="acc-meta">14 places</span><span class="acc-arrow">›</span></summary><div class="restaurant-accordion-body">'+
     restaurantListFromIndexes(x,id,hcmRestaurantGroups.good)+'</div></details>'+
     '<details class="restaurant-accordion"><summary><span>🕒 If You Have Time</span><span class="acc-meta">2 places</span><span class="acc-arrow">›</span></summary><div class="restaurant-accordion-body">'+
     restaurantListFromIndexes(x,id,hcmRestaurantGroups.time)+'</div></details>';
