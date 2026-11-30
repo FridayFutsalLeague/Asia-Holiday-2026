@@ -640,7 +640,8 @@ ${photoBlock(a[0],photos[id].attractions[i])}<div class="rank">${i+1}</div>
 <div class="actions"><a class="btn primary" href="${mapLink(a[0]+' '+a[1])}" target="_blank">📍 Directions</a>${a[3]?`<a class="btn" href="${a[3]}" target="_blank">↗ Official website</a>`:`<button class="btn disabled">↗ Website to add</button>`}</div>
 </div></article>`;
 
-const restaurantCard=(r,i,id)=>{const img=restaurantPhotos[r[0]]||'';return `<button class="restaurant" type="button" onclick="openRestaurant('${id}',${i})"><span class="restaurant-thumb">${img?`<img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML='🍜'">`:'🍜'}</span><span class="restaurant-main"><span class="restaurant-name">${r[0]}</span></span><span class="restaurant-arrow">›</span></button>`;};
+const restaurantThumbUrl=url=>url?'https://images.weserv.nl/?url='+encodeURIComponent(url)+'&w=160&h=160&fit=cover&output=jpg&q=82':'';
+const restaurantCard=(r,i,id)=>{const img=restaurantPhotos[r[0]]||'';const thumb=restaurantThumbUrl(img);return `<button class="restaurant" type="button" onclick="openRestaurant('${id}',${i})"><span class="restaurant-thumb">${img?`<img src="${thumb}" data-original="${img.replace(/"/g,'&quot;')}" alt="" loading="lazy" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src=this.dataset.original}else{this.parentElement.innerHTML='🍜'}">`:'🍜'}</span><span class="restaurant-main"><span class="restaurant-name">${r[0]}</span></span><span class="restaurant-arrow">›</span></button>`;};
 
 const hoiAnRestaurantGroups={
 mustTry:[0,1,2,3,4,5,6,7],
