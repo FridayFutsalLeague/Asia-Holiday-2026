@@ -1296,5 +1296,6 @@ function coming(name){alert(name+" can be added next.");}
 document.addEventListener('change',e=>{if(e.target.matches('input[type=checkbox][data-key]'))localStorage.setItem(e.target.dataset.key,e.target.checked?'1':'0')});
 document.querySelectorAll('input[type=checkbox][data-key]').forEach(cb=>cb.checked=localStorage.getItem(cb.dataset.key)==='1');
 </script>
+<!-- pages-refresh: fx-calculator -->
 </body>
 </html>
